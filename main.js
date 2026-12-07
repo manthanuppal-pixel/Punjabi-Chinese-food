@@ -1,0 +1,12 @@
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+addEventListener('load',()=>setTimeout(()=>{$('#loader').classList.add('done');document.body.classList.add('ready')},900));
+const hdr=$('#hdr'),nav=$('#nav'),bur=$('#burger');
+const onScroll=()=>{hdr.classList.toggle('solid',scrollY>60);$$('[data-speed]').forEach(e=>e.style.translate=`0 ${scrollY*e.dataset.speed}px`)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+bur.onclick=()=>nav.classList.toggle('open');$$('.nav a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4)*.08+'s';io.observe(e)});
+const c=$('#cursor');addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'});
+$$('a,button,.card,.gal img').forEach(e=>{e.addEventListener('mouseenter',()=>c.classList.add('big'));e.addEventListener('mouseleave',()=>c.classList.remove('big'))});
+const h=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})).getHours(),o=$('#openNow'),on=h>=12&&h<23;
+o.textContent=on?'We are open now':'Closed right now. Opens 12:00 PM';o.classList.add(on?'on':'off');})();
